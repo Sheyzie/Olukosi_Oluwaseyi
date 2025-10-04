@@ -1,5 +1,5 @@
 const { DataTypes } = require('sequelize');
-const sequelize = require('../db');
+const sequelize = require('../db/db');
 
 
 const ProcessedMessage = sequelize.define('ProcessedMessage', {
@@ -11,9 +11,17 @@ const ProcessedMessage = sequelize.define('ProcessedMessage', {
     },
     processed_at: { 
         type: DataTypes.DATE, 
-        allowNull: false 
+        allowNull: false ,
+        defaultValue: DataTypes.NOW
+    },
+    result: { 
+        type: DataTypes.STRING, 
+        allowNull: true 
     }
 }, { 
     tableName: 'processedMessages', 
     timestamps: false 
 });
+
+
+module.exports = ProcessedMessage

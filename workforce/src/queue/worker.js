@@ -1,6 +1,6 @@
 const amqp = require('amqplib');
-const sequelize = require('../db');
-const { RABBITMQ_URL } = require('../config');
+const sequelize = require('../db/db');
+const { RABBITMQ_URL } = require('../config/config');
 const LeaveRequest = require('../models/leaveRequest');
 const Processed = require('../models/processedMessage');
 const { exponentialBackoff } = require('../utils/retryStrategies');
@@ -71,7 +71,7 @@ async function startWorker() {
                 ch.ack(msg);
 
             }, delay);
-            
+
         } else {
             // let message go to dead letter (nack without requeue)
             ch.nack(msg, false, false);
