@@ -1,6 +1,6 @@
 const Joi = require('joi')
 
-const leaveSchema = Joi.object({
+const leaveReqquestValidator = Joi.object({
     employeeId: Joi.number().required(),
     startDate: Joi.date().iso().required(),
     endDate: Joi.date().iso().required()
@@ -9,3 +9,6 @@ const leaveSchema = Joi.object({
             'date.min': '"endDate" must be the same or after "startDate"'
         })
 });
+
+
+module.exports = leaveReqquestValidator

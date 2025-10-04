@@ -7,8 +7,8 @@ class EmployeeService {
         return employee
     }
 
-    async getEmployeeById(id){
-        const employee = await employeeRepo.findById(id)
+    async getEmployeeById(id, includeLeave = false){
+        const employee = await employeeRepo.findById(id, includeLeave)
         return employee
     }
 }
