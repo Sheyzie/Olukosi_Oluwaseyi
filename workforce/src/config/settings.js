@@ -9,6 +9,7 @@ let PORT
 let REDIS_URL
 let CONTAINERISED
 let development
+let CURRENT_HOST
 
 try {
 
@@ -18,6 +19,7 @@ try {
     RABBITMQ_URL2 = process.env.RABBITMQ_URL2
     PORT = process.env.PORT || 3000
     REDIS_URL = process.env.REDIS_URL
+    CURRENT_HOST = process.env.CURRENT_HOST || '127.0.0.1'
     CONTAINERISED = process.env.CONTAINERISED.toLowerCase() === 'true'
 
     development = {
@@ -57,5 +59,6 @@ module.exports = {
     RABBITMQ_URL,
     PORT,
     REDIS_URL,
+    SOCKET: `${CURRENT_HOST}:${PORT}`,
     development
 };

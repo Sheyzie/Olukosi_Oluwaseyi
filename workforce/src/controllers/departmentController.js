@@ -1,5 +1,6 @@
 const departmentService = require('../services/departmentService')
 const departmentReqquestValidator = require('../validator/departmentReqquestValidator')
+const { SOCKET } = require('../config/settings')
 
 
 exports.create = async (req, res, next) => {
@@ -38,7 +39,17 @@ exports.getEmployees = async (req, res, next) => {
         if (!department || department.length >! 0)
             res.fail('Department does not exist', 404)
 
-        return res.success(department);
+        const count = department.employess? department.employess.length : 0
+
+        const meta = {
+            "prevPage": `${SOCKET}/departments/${departmentId}/employees?page=${page - 1}&limit=${limit}`,
+            "itemCount": count,
+            "itemsPerPage": limit,
+            "currentPage": page,
+            "nextPage": `${SOCKET}/departments/${departmentId}/employees?page=${page + 1}&limit=${limit}`
+        }
+
+        return res.success(department, 200, meta);
     } 
     catch (error) { 
         next(error); 
