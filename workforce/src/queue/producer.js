@@ -1,5 +1,5 @@
 const amqp = require('amqplib');
-const { RABBITMQ_URL } = require('../config/config');
+const { RABBITMQ_URL } = require('../config/settings');
 const uuid = require('uuid');
 
 

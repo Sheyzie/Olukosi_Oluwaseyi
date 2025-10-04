@@ -1,5 +1,5 @@
 const departmentService = require('../services/departmentService')
-const departmentReqquestValidator = require('../validator/departmentRequestValidator')
+const departmentReqquestValidator = require('../validator/departmentReqquestValidator')
 
 
 exports.create = async (req, res, next) => {

@@ -1,5 +1,5 @@
 const { Sequelize } = require('sequelize');
-const config = require('../config/config');
+const config = require('../config/settings');
 
 
 const sequelize = new Sequelize(config.DB_URL, {

@@ -19,7 +19,7 @@ const ProcessedMessage = sequelize.define('ProcessedMessage', {
         allowNull: true 
     }
 }, { 
-    tableName: 'processedMessages', 
+    tableName: 'processed_messages', 
     timestamps: false 
 });
 

@@ -24,11 +24,17 @@ const Employee = sequelize.define('Employee', {
     },
     createdAt: { 
         type: DataTypes.DATE, 
-        field: 'created_at' 
+        field: 'created_at', 
+        defaultValue: DataTypes.NOW
     }
 }, { tableName: 'employees', timestamps: false });
 
-Employee.belongsTo(Department, { foreignKey: 'departmentId' });
+Employee.associate = (models) => {
+    Employee.belongsTo(models.Department, {
+      foreignKey: 'departmentId',
+      as: 'department'
+    });
+}
 
 Employee.hasMany(require('./leaveRequest'), { foreignKey: 'employeeId' });
 

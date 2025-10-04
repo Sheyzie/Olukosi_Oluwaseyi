@@ -16,7 +16,7 @@ CREATE TABLE employees (
     UNIQUE KEY uq_employees_email (email),
     INDEX idx_employees_department_createdAt (department_id, created_at),
     CONSTRAINT fk_employees_department FOREIGN KEY (department_id)
-        REFERENCES departments(id) ON DELETE RESTRICT ON UPDATE CASCADE
+        REFERENCES departments(id) ON DELETE SET NULL ON UPDATE CASCADE
 );
 
 -- Leave Request table DDL

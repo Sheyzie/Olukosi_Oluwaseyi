@@ -26,11 +26,13 @@ const LeaveRequest = sequelize.define('LeaveRequest', {
     },
     createdAt: { 
         type: DataTypes.DATE, 
-        field: 'created_at' 
+        field: 'created_at',
+        defaultValue: DataTypes.NOW
+
     }
 }, { tableName: 'leave_requests', timestamps: false });
 
-LeaveRequest.belongsTo(Employee, { foreignKey: 'employeeId' });
+// LeaveRequest.belongsTo(Employee, { foreignKey: 'employeeId' });
 
 
 module.exports = LeaveRequest;

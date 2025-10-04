@@ -1,6 +1,6 @@
 const amqp = require('amqplib');
 const sequelize = require('../db/db');
-const { RABBITMQ_URL } = require('../config/config');
+const { RABBITMQ_URL } = require('../config/settings');
 const LeaveRequest = require('../models/leaveRequest');
 const Processed = require('../models/processedMessage');
 const { exponentialBackoff } = require('../utils/retryStrategies');
@@ -59,7 +59,7 @@ async function startWorker() {
         const retryCount = (headers['x-retries'] || 0);
         
         if (retryCount < 5) {
-            const delay = exponentialBackoff(retryCount); // e.g. 1000 * 2^retryCount
+            const delay = exponentialBackoff(retryCount)
             
             setTimeout(() => {
                 ch.publish('leave_exchange', 'leave.requested', msg.content, {

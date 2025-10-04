@@ -2,16 +2,36 @@ require('dotenv').config()
 
 
 let DB_URL
+let DB_URL2
 let RABBITMQ_URL
+let RABBITMQ_URL2
 let PORT
 let REDIS_URL
+let CONTAINERISED
+let development
 
 try {
 
     DB_URL = process.env.DB_URL
+    DB_URL2 = process.env.DB_URL2
     RABBITMQ_URL = process.env.RABBITMQ_URL
+    RABBITMQ_URL2 = process.env.RABBITMQ_URL2
     PORT = process.env.PORT || 3000
     REDIS_URL = process.env.REDIS_URL
+    CONTAINERISED = process.env.CONTAINERISED.toLowerCase() === 'true'
+
+    development = {
+        username: process.env.DB_USER,
+        password: process.env.DB_PASS,
+        database: process.env.DB_NAME,
+        host: process.env.DB_HOST,
+        dialect: 'mysql',
+    }
+
+    if(!CONTAINERISED) {
+        DB_URL = DB_URL2
+        RABBITMQ_URL = RABBITMQ_URL2
+    }
 
     if (!DB_URL) {
         throw new Error('Environment variable DB_URL is missing. Please check your .env file.');
@@ -36,5 +56,6 @@ module.exports = {
     DB_URL,
     RABBITMQ_URL,
     PORT,
-    REDIS_URL
+    REDIS_URL,
+    development
 };

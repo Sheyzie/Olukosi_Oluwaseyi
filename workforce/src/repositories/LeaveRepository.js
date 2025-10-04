@@ -23,3 +23,6 @@ class LeaveRequestRepository {
         });
     }
 }
+
+
+module.exports = new LeaveRequestRepository()
