@@ -9,6 +9,10 @@ const request = require('supertest');
 const app = require('../../src/app');
 const sequelize = require('../../src/db/db');
 const Department = require('../../src/models/department');
+const Employee = require('../../src/models/employee');
+const LeaveRequest = require('../../src/models/leaveRequest');
+const producer = require('../../src/queue/producer');
+jest.mock('../../src/queue/producer'); // Automatically uses the mock
 
 
 beforeAll(async () => {
@@ -41,4 +45,60 @@ describe('Department API', () => {
     expect(res.body.success).toBe(true);
     expect(res.body.data).toHaveProperty('employees');
   });
+});
+
+
+describe('Integration: POST /leave-requests', () => {
+    let department, employee;
+
+    beforeAll(async () => {
+        await sequelize.sync({ force: true }); // Clean DB
+
+        department = await Department.create({
+            name: 'Engineering'
+        });
+
+        employee = await Employee.create({
+            name: 'Jane Doe',
+            email: 'jane.doe@mail.com',
+            departmentId: department.id
+        });
+    });
+
+    afterAll(async () => {
+        await sequelize.close();
+    });
+
+    test('Creates a leave request and publishes to queue', async () => {
+        const payload = {
+            employeeId: employee.id,
+            startDate: '2025-10-10',
+            endDate: '2025-10-11'
+        };
+
+        const res = await request(app)
+            .post('/leave-requests')
+            .send(payload)
+            .expect(201);
+
+        // Check response
+        expect(res.body).toHaveProperty('data');
+
+        expect(res.body.data.employeeId).toBe(payload.employeeId);
+
+        // Check DB
+        const leaveInDb = await LeaveRequest.findByPk(res.body.data.id);
+        expect(leaveInDb).not.toBeNull();
+        expect(leaveInDb.status).toBe('PENDING');
+
+        // Check RabbitMQ producer was called
+        expect(producer.publishLeaveRequested).toHaveBeenCalledWith(
+            expect.objectContaining({
+                leaveId: leaveInDb.id,
+                employeeId: payload.employeeId,
+                startDate: new Date(payload.startDate),
+                endDate: new Date(payload.endDate),
+            })
+        );
+    });
 });

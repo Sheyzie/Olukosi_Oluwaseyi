@@ -1,7 +1,7 @@
 const employeeService = require('../services/employeeService')
 const departmentService = require('../services/departmentService')
 const employeeReqquestValidator = require('../validator/employeeRequestValidator')
-
+const { getOrSetCache, invalidateCache } = require('../cache/cacheHelper')
 
 exports.create = async (req, res, next) => {
     // Validate request body
@@ -31,7 +31,12 @@ exports.getOne = async (req, res, next) => {
     const employeeId = req.params.id
 
     try {
-        const employee = await employeeService.getEmployeeById(employeeId, true)
+
+        const employee = await getOrSetCache(employeeId, async () => {
+            const emp = await employeeService.getEmployeeById(employeeId, true)
+            if (!emp) throw new Error('Employee not found');
+            return emp
+        });
 
         if (!employee)
             return res.fail('Employee does not exist', 404)

@@ -7,6 +7,7 @@ let RABBITMQ_URL
 let RABBITMQ_URL2
 let PORT
 let REDIS_URL
+let REDIS_URL2
 let CONTAINERISED
 let development
 let CURRENT_HOST
@@ -19,6 +20,7 @@ try {
     RABBITMQ_URL2 = process.env.RABBITMQ_URL2
     PORT = process.env.PORT || 3000
     REDIS_URL = process.env.REDIS_URL
+    REDIS_URL2 = process.env.REDIS_URL2
     CURRENT_HOST = process.env.CURRENT_HOST || '127.0.0.1'
     CONTAINERISED = process.env.CONTAINERISED.toLowerCase() === 'true'
 
@@ -33,6 +35,7 @@ try {
     if(!CONTAINERISED) {
         DB_URL = DB_URL2
         RABBITMQ_URL = RABBITMQ_URL2
+        REDIS_URL = REDIS_URL2
     }
 
     if (!DB_URL) {
