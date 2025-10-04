@@ -30,5 +30,7 @@ const Employee = sequelize.define('Employee', {
 
 Employee.belongsTo(Department, { foreignKey: 'departmentId' });
 
+Employee.hasMany(require('./leaveRequest'), { foreignKey: 'employeeId' });
+
 
 module.exports = Employee;
