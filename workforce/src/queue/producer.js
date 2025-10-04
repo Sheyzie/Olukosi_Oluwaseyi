@@ -1,6 +1,6 @@
-const amqp = require('amqplib');
-const { RABBITMQ_URL } = require('../config/settings');
-const uuid = require('uuid');
+const amqp = require('amqplib')
+const { RABBITMQ_URL } = require('../config/settings')
+const { v4: uuidv4 } = require('uuid')
 
 
 let channel;
@@ -18,7 +18,7 @@ async function publishLeaveRequested(payload) {
 
     await init();
 
-    const messageId = uuid.v4()
+    const messageId = uuidv4()
 
     const buf = Buffer.from(JSON.stringify(payload))
 

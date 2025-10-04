@@ -34,9 +34,9 @@ Employee.associate = (models) => {
       foreignKey: 'departmentId',
       as: 'department'
     });
-}
+    Employee.hasMany(models.LeaveReaquest, { foreignKey: 'employeeId' });
 
-Employee.hasMany(require('./leaveRequest'), { foreignKey: 'employeeId' });
+}
 
 
 module.exports = Employee;

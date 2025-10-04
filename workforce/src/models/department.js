@@ -19,7 +19,11 @@ const Department = sequelize.define('Department', {
     }
 }, { tableName: 'departments', timestamps: false });
 
-Department.hasMany(require('./employee'), { foreignKey: 'departmentId', as: 'employees' });
+Department.associate = (models) => {
+    
+    Department.hasMany(models.Employee, { foreignKey: 'departmentId', as: 'employees' });
+
+}
 
 
 module.exports = Department;
