@@ -26,3 +26,19 @@ exports.create = async (req, res, next) => {
         next(error); 
     }
 };
+
+exports.getOne = async (req, res, next) => {
+    const employeeId = req.params.id
+
+    try {
+        const employee = await employeeService.getEmployeeById(employeeId, true)
+
+        if (!employee)
+            return res.fail('Employee does not exist', 404)
+
+        return res.success(employee);
+    } 
+    catch (error) { 
+        next(error); 
+    }
+}

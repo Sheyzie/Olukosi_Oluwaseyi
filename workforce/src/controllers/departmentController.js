@@ -25,3 +25,22 @@ exports.create = async (req, res, next) => {
         next(error); 
     }
 };
+
+exports.getEmployees = async (req, res, next) => {
+    const departmentId = req.params.id
+    const page = parseInt(req.query.page) || 1
+    const limit = parseInt(req.query.limit) || 10
+    const offset = (page - 1) * limit;
+
+    try {
+        let department = await departmentService.getDepartmentById(departmentId, true, limit, offset)
+
+        if (!department || department.length >! 0)
+            res.fail('Department does not exist', 404)
+
+        return res.success(department);
+    } 
+    catch (error) { 
+        next(error); 
+    }
+}
