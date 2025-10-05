@@ -56,8 +56,9 @@ Before you begin, ensure the following tools are installed:
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/<your-username>/workforce-management-system.git
-cd workforce
+git clone https://github.com/Sheyzie/Olukosi_Oluwaseyi.git
+
+cd Olukosi_Oluwaseyi/workforce
 ```
 
 ### 2. Environment Configuration
@@ -67,25 +68,27 @@ Create a `.env` file in the project root with the following placeholders:
 # Application
 PORT=3000
 NODE_ENV=development
+CURRENT_HOST=localhost
+CONTAINERISED=false
 
 # Database
-DB_URL=mysql://app:secret@db:3306/workforce_dev
-DB_HOST=db
-DB_USER=app
-DB_PASSWORD=secret
+DB_URL=mysql://workforce_admin:secretPassword@db:3306/workforce_dev
+DB_URL2=mysql://workforce_admin:secretPassword@localhost:3307/workforce_dev
+MYSQL_ROOT_PASSWORD=secretPassword
+DB_USER=workforce_admin
+DB_PASS=secretPassword
+DB_HOST=localhost
 DB_NAME=workforce_dev
-DB_PORT=3306
+DB_PORT=3307
 
 # RabbitMQ
 RABBITMQ_URL=amqp://guest:guest@rabbitmq:5672
-RABBITMQ_EXCHANGE=leave_exchange
-RABBITMQ_QUEUE=leave_requests_queue
+RABBITMQ_URL2=amqp://guest:guest@localhost:5673
 
-# Redis (optional)
+# REdis
 REDIS_URL=redis://redis:6379
-
-# Miscellaneous
-LOG_LEVEL=info
+REDIS_URL2=redis://localhost:6379
+REDIS_PORT=6379
 ```
 
 > Adjust credentials and connection strings as needed for your local or production environment.
@@ -96,11 +99,11 @@ LOG_LEVEL=info
 Start the Docker containers using Docker Compose:
 
 ```bash
-docker-compose up -d
+docker compose up -d
 ```
 
 This will start:
-- **MySQL** on port `3306`
+- **MySQL** on port `3307`
 - **RabbitMQ** (management console on `http://localhost:15672`)
 - **Redis** (optional caching layer on port `6379`)
 
@@ -118,11 +121,6 @@ Run migrations to create required tables:
 
 ```bash
 npm run migrate
-```
-
-Or directly with Sequelize CLI:
-```bash
-npx sequelize db:migrate
 ```
 
 ---
@@ -213,5 +211,5 @@ This project is licensed under the [MIT License](LICENSE).
 ---
 
 ## Author
-**Your Name**  
+**Olukosi Oluwaseyi**  
 Backend Engineer — Workforce Management System
