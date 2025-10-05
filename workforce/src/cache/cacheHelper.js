@@ -1,11 +1,10 @@
 // src/cache/cacheHelper.js
-const redis = require('./redisClient');
-
+const { redisClient } = require('./redisClient');
 
 const DEFAULT_EXPIRATION = 60 * 5; // 5 minutes
 
 async function getOrSetCache(key, fetchFunction, ttl = DEFAULT_EXPIRATION) {
-    const cached = await redis.get(key);
+    const cached = await redisClient.get(key);
     if (cached) {
         console.log(`Cache hit: ${key}`);
         return JSON.parse(cached);
@@ -13,14 +12,13 @@ async function getOrSetCache(key, fetchFunction, ttl = DEFAULT_EXPIRATION) {
 
     console.log(`Cache miss: ${key}`);
     const data = await fetchFunction();
-    await redis.setex(key, ttl, JSON.stringify(data));
+    await redisClient.setEx(key, ttl, JSON.stringify(data));
     return data;
 }
 
 async function invalidateCache(key) {
-    await redis.del(key);
+    await redisClient.del(key);
 }
-
 
 module.exports = {
     getOrSetCache,

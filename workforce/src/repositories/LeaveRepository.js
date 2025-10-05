@@ -1,5 +1,5 @@
-const LeaveRequest = require('../models/leaveRequest');
-const Employee = require('../models/employee');
+const { Employee, LeaveRequest } = require('../models');
+// const Employee = require('../models/employee');
 
 
 class LeaveRequestRepository {
@@ -9,7 +9,7 @@ class LeaveRequestRepository {
 
     async findById(id, includeEmployee = false) {
         return LeaveRequest.findByPk(id, {
-            include: includeEmployee ? [{ model: Employee }] : []
+            include: includeEmployee ? [{ model: Employee, as: 'employee' }] : []
         });
     }
 
@@ -19,7 +19,7 @@ class LeaveRequestRepository {
             limit,
             offset,
             order: [['created_at', 'DESC']],
-            include: [{ model: Employee }] 
+            include: [{ model: Employee, as: 'employee' }] 
         });
     }
 }

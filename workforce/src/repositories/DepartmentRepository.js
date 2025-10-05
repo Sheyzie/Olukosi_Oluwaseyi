@@ -1,5 +1,5 @@
 const { where } = require('sequelize');
-const Department = require('../models/department');
+const { Department } = require('../models');
 
 
 class DepartmentRepository {
