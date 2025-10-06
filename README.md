@@ -160,6 +160,34 @@ You can also run it in a separate Docker container or background process in prod
 | **GET** | `/health` | Application health check |
 | **GET** | `/queue-health` | RabbitMQ health check |
 
+
+- Payload to Create Department
+
+```json
+{
+    "name": "Auditing"
+}
+```
+
+- Payload to Create Employee
+
+```json
+{
+    "name": "Grace Wright",
+    "email": "grace@mail.com",
+    "departmentId": 7
+}
+```
+
+- Payload to Create Leave Request
+
+```json
+{
+    "employeeId": 4,
+    "startDate": "2025-10-06",
+    "endDate": "2025-11-02"
+}
+```
 ---
 
 ## Testing
