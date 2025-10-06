@@ -8,9 +8,12 @@
     "port": 3307
   },
   "test": {
-    "dialect": "sqlite",
-    "storage": ":memory:",
-    "logging": false
+    "username": "workforce_admin",
+    "password": "secretPassword",
+    "database": "workforce_dev",
+    "host": "127.0.0.1",
+    "dialect": "mysql",
+    "port": 3307
   },
   "production": {
     "username": "root",

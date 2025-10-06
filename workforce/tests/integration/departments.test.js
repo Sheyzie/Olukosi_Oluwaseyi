@@ -8,10 +8,8 @@ jest.setTimeout(15000);
 const request = require('supertest');
 const app = require('../../src/app');
 const sequelize = require('../../src/db/db');
+// const sequelize = require('../setup');
 const { Department, Employee, LeaveRequest } = require('../../src/models')
-// const Department = require('../../src/models/department');
-// const Employee = require('../../src/models/employee');
-// const LeaveRequest = require('../../src/models/leaveRequest');
 const producer = require('../../src/queue/producer');
 jest.mock('../../src/queue/producer'); // Automatically uses the mock
 
@@ -67,7 +65,8 @@ describe('Integration: POST /leave-requests', () => {
     });
 
     afterAll(async () => {
-        await sequelize.close();
+        if (sequelize)
+          await sequelize.close();
     });
 
     test('Creates a leave request and publishes to queue', async () => {

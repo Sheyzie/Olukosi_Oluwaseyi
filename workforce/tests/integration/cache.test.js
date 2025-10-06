@@ -21,6 +21,7 @@ const request = require('supertest');
 const app = require('../../src/app');
 const employee = require('../../src/services/employeeService');
 const sequelize = require('../../src/db/db');
+// const sequelize = require('../setup');
 const { redisClient } = require('../../src/cache/redisClient');
 
 
